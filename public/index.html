@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="logs"></div>
+    <script>
+        const socket=new WebSocket(`ws://${location.host}`);
+
+        socket.onopen=()=>{
+            console.log('websocket connection established');
+            socket.send("this is from client");
+        }
+        socket.onmessage =(event)=>{
+            document.getElementById('logs').innerText+=event.data;
+        }
+    </script>
+</body>
+</html>
